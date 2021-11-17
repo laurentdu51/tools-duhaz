@@ -56,7 +56,7 @@ def get_video_img(v_id):
 	import requests
 	import shutil
 	
-	my_file = "/mnt/projet/duhaz_tools/static/media/"+ str(v_id)
+	my_file = "/mnt/projet/static/media/"+ str(v_id)
 	my_file_png = my_file + ".png"
 	my_file_jpeg =my_file + ".jpg"
 	
@@ -83,7 +83,7 @@ def get_video_img(v_id):
 		
 	#my_file_png = my_file_png.replace('./','/')
 	print(my_file_png)
-	my_file_png = my_file_png.replace('/mnt/projet/duhaz_tools','')
+	my_file_png = my_file_png.replace('/mnt/projet','')
 	print(my_file_png)
 
 	return my_file_png
@@ -94,7 +94,7 @@ def resize_img(v_id):
 
 	#variable
 	basewidth  = 640
-	my_file = "/mnt/projet/duhaz_tools/static/media/"+ str(v_id)
+	my_file = "/mnt/projet/static/media/"+ str(v_id)
 	my_file_jpeg = my_file + ".jpg"
 	my_file_resize = my_file + "_resize.jpg"
 
@@ -120,7 +120,7 @@ def edit_video_image(v_id, img_txt, logo_img, img_txt_black, img_txt_size):
 
 	import os.path
 
-	my_file = "/mnt/projet/duhaz_tools/static/media/"+ str(v_id)
+	my_file = "/mnt/projet/static/media/"+ str(v_id)
 	url_my_file_png = my_file + ".png"
 
 	url_my_file_out = my_file + "+logo.png"
@@ -134,7 +134,7 @@ def edit_video_image(v_id, img_txt, logo_img, img_txt_black, img_txt_size):
 	my_file_box = my_file_png.getbbox()
 
 	if logo_img != "no":
-		url_my_logo = "/mnt/projet/duhaz_tools/static/media/" + logo_img
+		url_my_logo = "/mnt/projet/static/media/" + logo_img
 		my_logo = Image.open(url_my_logo)
 	
 		wsize = int(min(my_file_png.size[0], my_file_png.size[1]) * 0.75)
@@ -155,13 +155,13 @@ def edit_video_image(v_id, img_txt, logo_img, img_txt_black, img_txt_size):
 				
 		if img_txt_black == "1":
 			print("Adding Fond to text")
-			url_img_txt_black = "/mnt/projet/duhaz_tools/static/media/Font_Text_Img.png"
+			url_img_txt_black = "/mnt/projet/static/media/Font_Text_Img.png"
 			my_img_txt_black = Image.open(url_img_txt_black)
 			my_img_txt_black.resize((my_file_png.size[0], my_file_png.size[1]))
 			box = ( 0, 0)
 			my_file_png.paste(my_img_txt_black, box, my_img_txt_black)
 			
-		font = ImageFont.truetype('/mnt/projet/duhaz_tools/static/fonts/IndieFlower.ttf', int(img_txt_size))
+		font = ImageFont.truetype('/mnt/projet/static/fonts/IndieFlower.ttf', int(img_txt_size))
 		my_file_draw = ImageDraw.Draw(my_file_png)
 		box = (20, my_file_box[3] - (int(img_txt_size)+90))
 		#print(box)

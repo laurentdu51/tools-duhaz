@@ -34,7 +34,7 @@ def t_ssl_decode_csr(request):
 		if page.form.is_valid():
 			decode = page.form.cleaned_data['decode']
 			
-			csr_url = "/mnt/projet/duhaz_tools/static/ssl/tmp.txt"
+			csr_url = "/mnt/projet/static/ssl/tmp.txt"
 			
 			fichier = open(csr_url, "w") #recriture decode
 			csr = fichier.write(decode)
@@ -68,7 +68,7 @@ def t_ssl_decode_crt(request):
 		if page.form.is_valid():
 			decode = page.form.cleaned_data['decode']
 			
-			csr_url = "/mnt/projet/duhaz_tools/static/ssl/tmp.txt"
+			csr_url = "/mnt/projet/static/ssl/tmp.txt"
 			
 			fichier = open(csr_url, "w") #recriture decode
 			csr = fichier.write(decode)
