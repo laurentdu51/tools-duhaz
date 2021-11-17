@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block left_wrapper %}
+{% endblock %}
+
+{% block title %}{{page.p_titre|safe}}{% endblock %}
+
+{% block main %}
+{% if v_id %}
+<div class="card-body">
+	<p>{{page.p_contenu|safe}}</p>
+	<h5>Full HD (1280 * 720)</h5>
+	<p><img src="https://i.ytimg.com/vi/{{v_id}}/maxresdefault.jpg"></img></p>
+	<h5>HD (640 * 480)</h5>
+	<p><img src="https://i.ytimg.com/vi/{{v_id}}/sddefault.jpg"></img></p>
+	<h5>Clasique (480 * 360)</h5>
+	<p><img src="https://i.ytimg.com/vi/{{v_id}}/hqdefault.jpg"></img></p>
+	<h5>Moyen  (320 * 180)</h5>
+	<p><img src="https://i.ytimg.com/vi/{{v_id}}/mqdefault.jpg"></img></p>
+	<h5>Basse  (120 * 90)</h5>
+	<p><img src="https://i.ytimg.com/vi/{{v_id}}/default.jpg"></img></p>
+</div>
+
+{% else %}
+
+<div class="card-body">
+	<p>{{page.p_contenu|safe}}</p>
+	<div class="col-sm-9 p-0 m-3">
+		<div class="card text-white bg-dark">
+			<div class="card-body">
+				<form action="{{page.p_adresse}}" method="post">{% csrf_token %}
+				{{ page.form|crispy }}
+				<input type="submit" class="btn btn-success mt-1" value="Valider">
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endif%}
+{% endblock %}
+
+{% block right_panel %}
+{% if v_id%}
+	<div class="card-body">
+		<h4>Récupérer les vignettes</h4>
+		<form action="{{page.p_adresse}}" method="post">{% csrf_token %}
+		{{ page.form|crispy }}
+		<input type="submit" class="btn btn-success mt-1" value="Valider">
+		</form>
+		<div class="d-grid gap-2 mt-2">
+			<a class="btn btn-primary" href=".." role="button"><i class="fas fa-undo-alt"></i> Retour</a>
+		</div>
+	</div>
+{% endif%}
+{% if page.p_right != "" %}
+	<div class="card-body">
+		{{page.p_right|safe}}
+	</div>
+{% endif %}
+{% endblock %}

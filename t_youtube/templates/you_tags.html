@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block left_wrapper %}
+{% endblock %}
+
+{% block title %}{{page.p_titre|safe}}{% endblock %}
+
+{% block main %}
+{% if v_id %}
+<div class="card-body">
+	<p>{{page.p_contenu|safe}}</p>
+	<p>Les Tags lié à la vidée sont :
+	<ul>
+	{% for world in keywords%}
+		<li>{{world}}</li>
+	{% endfor%}
+	</ul>
+	</p>
+</div>
+{% else %}
+<div class="card-body">
+<p>{{page.p_contenu|safe}}</p>
+	<div class="col-sm-9 p-0 m-3">
+		<div class="card text-white bg-dark">
+			<div class="card-body">
+				<form action="{{page.p_adresse}}" method="post">{% csrf_token %}
+				{{ page.form|crispy }}
+				<input type="submit" class="btn btn-success mt-1" value="Valider">
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+{% endif%}
+{% endblock %}
+
+{% block right_panel %}
+{% if v_id%}
+	<div class="card-body">
+	<h4>Récupérer les Tags</h4>
+		<form class="mb-2" action="{{page.p_adresse}}" method="post">{% csrf_token %}
+		{{ page.form|crispy }}
+		<input type="submit" class="btn btn-success mt-1" value="Valider">
+		</form>
+	</div>
+{% endif %}
+{% if page.p_right != "" %}
+	<div class="card-body">
+		{{page.p_right|safe}}
+	</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block add_meta_description %}
+<meta property="fb:app_id" content="222547588112829"/>
+<meta itemprop="name" content="{{page.p_titre|safe}}"/>
+<meta itemprop="description" content="{{page.p_description|safe|striptags}}"/>
+<meta itemprop="image" content="https://i.ytimg.com/vi/{{v_id}}/hqdefault.jpg">
+
+<meta property="og:title" content="{{page.p_titre|safe}}"/>
+<meta property="og:description" content="{{page.p_description|safe|striptags}}"/>
+
+<meta property="og:type" content="video.other"/>
+<meta property="og:video" content="https://www.youtube.com/v/{{v_id}}"/>
+<meta property="og:video:type" content="application/x-shockwave-flash"/>
+<meta property="og:video:height" content="360"/>
+<meta property="og:video:width" content="640"/>
+
+<meta property="og:image" content="https://i.ytimg.com/vi/{{v_id}}/hqdefault.jpg"/>
+<meta property="og:image:width" content="640"/>
+<meta property="og:image:height" content="360"/>
+
+{% endblock %}
+
+{% block left_wrapper %}
+{% endblock %}
+
+{% block title %}{{page.p_titre|safe}}{% endblock %}
+
+{% block main %}
+{% if v_id != "0" %}
+<div class="card-body">
+	<p><iframe width="560" height="315" src="https://www.youtube.com/embed/{{v_id}}?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe></p>
+	<p>{{page.p_contenu|safe}}</p>
+</div>
+{% else %}
+<div class="card-body">
+	<p>{{page.p_contenu|safe}}</p>
+	<div class="col-sm-9 p-0 m-3">
+		<div class="card text-white bg-dark">
+			<div class="card-header">Url de votre vidéo à partager</div>
+			<div class="card-body">
+				<form action="{{page.p_adresse}}" method="post">{% csrf_token %}
+				{{ page.form|crispy }}
+				<input type="submit" class="btn btn-success mt-1" value="Valider">
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endif %}
+{% endblock %}
+{% block right_panel %}
+{% if v_id != "0" %}
+	<div class="card-body">
+		<h4>Url de la vidéo ?</h4>
+		<form action="{{page.p_adresse}}" method="post">{% csrf_token %}
+		{{ page.form|crispy }}
+		<input type="submit" class="btn btn-success mt-1" value="Valider">
+		</form>
+		<h4>Partager cette vidéo ?</h4>
+		<div>
+			<a target="_blank" title="[Twitter]" href="https://twitter.com/intent/tweet?url=https://tools.duhaz.fr/yp/{{v_id}}&text={{page.p_description|safe|truncatechars:100}}" rel="nofollow" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=400,width=700');return false;"><i class="fa fa-twitter-square fa-3x" style="color: #777;"></i></a>
+			<a target="_blank" title="[Facebook]" href="https://www.facebook.com/sharer.php?u=https://tools.duhaz.fr/yp/{{v_id}}" rel="nofollow" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=500,width=700');return false;"><i class="fa fa-facebook-square fa-3x" style="color: #777;"></i></a>
+			<a target="_blank" title="[Google +]" href="https://plus.google.com/share?url=https://tools.duhaz.fr/yp/{{v_id}}/&hl=fr" rel="nofollow" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=450,width=650');return false;"><i class="fa fa-google-plus-square fa-3x" style="color: #777;"></i></a>
+		</div>
+		<p><b>Url de cette page :</b> https://tools.duhaz.fr/yp/{{v_id}}</p>
+		<div class="d-grid gap-2">
+			<a class="btn btn-primary" href=".." role="button"><i class="fas fa-undo-alt"></i> Retour</a>
+		</div>
+	</div>
+{% endif%}
+{% if page.p_right != "" %}
+	<div class="card-body">
+		{{page.p_right|safe}}
+	</div>
+{% endif %}
+{% endblock %}
