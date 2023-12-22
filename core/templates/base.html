@@ -2,46 +2,41 @@
 <!DOCTYPE html>
 <html lang="fr" class="h-100">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="keywords" content="{%if page.p_mots_clefs%}{{page.p_mots_clefs}}{% endif %}">
-<meta name="description" content="{% if page.p_description %}{{page.p_description}}{% endif %}">
-{% block add_meta_description %}{% endblock %}
-<title>{% if page.p_meta_title %}GestClin - {{page.p_meta_title}}{% elif page.p_titre %}GestClin - {{page.p_titre}}{% else %}Portail du Service Informatique{% endif %}</title>
-<link rel="shortcut icon" href="/static/favicon.ico">
-<link rel="stylesheet" href="/static/css/jquery-ui.css">
-<link href="/static/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
-<script src="https://kit.fontawesome.com/7cf2a101ac.js"></script>
-<style type="text/css">
-	@font-face {
-		font-family: Omnes;
-		src: url('{% static 'fonts/Omnes.ttf'%}');
-	}
-	img {
-		display: block;
-		max-width: 100%;
-		height: auto;
-	}
-	body {
-		background-color:black;
-		background-image: url('{% static 'Logo_ELSAN_HPGN_HOPITAL-PRIVE-NANCY-LORRAINE.png'%}'), url('{% static 'background_noel-2023.jpg'%}') ;
-		background-position: 96% 95%, center ;
-		background-size: 20%,cover;
-		background-repeat: no-repeat;
-		background-attachment: fixed;
-	}
-	.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
-		font-family: Omnes;
-		font-weight: bold;
-	}
-</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="keywords" content="{%if page.p_mots_clefs%}{{page.p_mots_clefs}}{% endif %}">
+	<meta name="description" content="{% if page.p_description %}{{page.p_description}}{% endif %}">
+	{% block add_meta_description %}{% endblock %}
+	<title>Tools.Duhaz.fr{% if page.p_meta_title %} | {{page.p_meta_title}}{% elif page.p_titre %} | {{page.p_titre}}{% endif %}</title>
+	<link rel="shortcut icon" href="/static/favicon.ico">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+	<link href="//fonts.googleapis.com/css2?family=Kufam&display=swap" rel="stylesheet">
+	<script src="https://kit.fontawesome.com/7cf2a101ac.js"></script>
+	{% if not request.user.is_authenticated %}
+		<script data-ad-client="ca-pub-0171697375250839" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+	{% endif %}
+	<style type="text/css">
+		img {
+			display: block;
+			max-width: 100%;
+			height: auto;
+		}
+		body {
+			background-image: url('{% static 'background.jpeg'%}');
+			background-color:black;
+			background-position: center;
+			background-size: cover;
+			background-repeat: no-repeat;
+			background-attachment: fixed;
+		}
+	</style>
 </head>
 <body class="d-flex flex-column h-100">
 <header style="color: #fff; font-family: Omnes;">
 	<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #093554;"> 
 		<div class="container-fluid">
 		<div class="collapse navbar-collapse" id="navbarSupportedContent">
-		<a href="/" class="text-reset text-decoration-none"><i class="fas fa-file-medical-alt"></i>&nbsp;GestClin</a>&nbsp;|&nbsp;
+		<a class="navbar-brand" href="{% url 'core_index' %}"><i class="fas fa-tools"></i> Les Outils de Mr Duhaz </a>
 		{% if page.p_menu_haut %}
 		<ul class="navbar-nav mr-auto">
 		{% regroup page.p_menu_haut by p_menu_parent as menu_with_parent %}
@@ -63,7 +58,7 @@
 		{% endfor %}
 		</ul>
 		{% endif %}
-		<div class="navbar-nav dropdown">
+		{% comment %} <div class="navbar-nav dropdown">
 			<a class="nav-link dropdown-toggle mr-5" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-id-badge" ></i> Mon profil</a>
 			<div class="dropdown-menu" style="margin-top: 28px; margin-left: 5px;" aria-labelledby="navbarDropdownMenuLink">
 				{% if not request.user.is_authenticated %}
@@ -73,7 +68,7 @@
 					<a class="dropdown-item" href="{% url 'core_logout' %}" ><i class="fas fa-sign-out-alt"></i> Déconexion</a>
 				{% endif %}
 			</div>
-		</div>
+		</div> {% endcomment %}
 		</div>
 		<div class="pos-f-t d-lg-none justify-content-end">
 		<div class="collapse" id="navbarToggleExternalContent">
@@ -153,9 +148,9 @@
 	</div>
 </footer>
 {% block modals %}{% endblock %}
-<script src="/static/js/jquery-3.6.0.js"></script>
-<script src="/static/js/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-<script src="/static/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
 {% block script %}
 {% endblock %}
 </body>
