@@ -16,15 +16,48 @@ page_type = (
 	(u'page', u'Une page'),
 	(u'sys', u'Une page interne'),
 	(u'lien', u'Un lien'),
+	(u'lien_ext', u'Un lien Externe'),
 )
+
+page_color = (
+	(u'primary', u'Bleu'),
+	(u'secondary', u'Gris'),
+	(u'success', u'Vert'),
+	(u'danger', u'Rouge'),
+	(u'warning', u'Orange'),
+	(u'info', u'Bleu clair'),
+	(u'dark', u'Noir'),
+	(u'white', u'Blanc'),
+)
+
+class Data (models.Model) : #stocage de donnée dynamique
+	d_titre = models.CharField("Nom", max_length = 128, unique = True)
+	d_titre_slugify = models.CharField("Nom Slugify", max_length = 128, blank = True, editable = False)
+	d_type = models.CharField("Type", max_length = 64)
+	d_variable = models.CharField("Valeur", max_length = 64)
+
+	class Meta :
+		verbose_name = 'Stocage de données'
+		verbose_name_plural = 'Stocage de données'
+		ordering = ['d_titre']
+
+	def save(self, *args, **kwargs) :
+		self.d_titre_slugify = slugify(self.d_titre)
+		super(Data, self).save(*args, **kwargs)
+
+	def __unicode__(self):
+		return self.d_titre
+	def __str__(self):
+		return '%s' % (self.d_titre)
 
 class Page (models.Model) : #Architecture pour les pages static est dynamique
 	p_titre = models.CharField("Titre", max_length = 128, unique = True)
 	p_titre_slugify = models.CharField("Titre Slugify", max_length = 128, blank = True, editable = False)
-	p_icone = models.CharField("Code de l'icone", max_length = 32, blank = True)
-	p_type = models.CharField("Type de page",choices=page_type, max_length=4, default='page')
+	p_icone = models.CharField("Code de l'icone", max_length = 64, blank = True)
+	p_type = models.CharField("Type de page",choices=page_type, max_length=8, default='page')
 	p_adresse = models.CharField("Adresse", max_length = 64)
 	p_menu_position = models.CharField("A utiliser dans un menu ?",choices=menu_pos, max_length=4, default='no')
+	p_menu_parent = models.ForeignKey('self', blank = True, null=True, on_delete=models.PROTECT)
 	p_menu_poid = models.PositiveSmallIntegerField("Poid si utilisé dans les menus", default=50)
 	p_mots_clefs = models.CharField("Mots clefs", max_length = 512, blank = True)
 	p_description = models.TextField("Description", blank = True)
@@ -50,6 +83,20 @@ class Page (models.Model) : #Architecture pour les pages static est dynamique
 		return self.p_titre
 	def __str__(self):
 		return '%s' % (self.p_titre)
+	
+class Speed_Dial (models.Model) : # model pour génération de page SpeedDial
+	sd_titre = models.CharField("Titre", max_length = 128, unique = True)
+	sd_icone = models.CharField("Code de l'icone", max_length = 64, blank = True)
+	sd_color = models.CharField("Couleur du cadre",choices=page_color, max_length=10, default='primary')
+	sd_adresse = models.CharField("Adresse", max_length = 256)
+	sd_poid = models.PositiveSmallIntegerField("Poid", default=50)
+	
+	def __str__(self):
+		return self.sd_titre
+
+	class Meta:
+		verbose_name = "Speed Dial"
+		verbose_name_plural = "Speed Dial"
 
 class Contact (models.Model): # model de contact et retour de bug
 	c_type_liste = (

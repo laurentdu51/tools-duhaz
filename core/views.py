@@ -11,12 +11,47 @@ from django.contrib.auth.models import User
 
 from core.models import *
 
+def get_get_value(request):
+	get_value = {}
+	if request.method == 'GET':
+		get = request.GET
+		for element in get:
+			get_value[element] = get[element]
+			print(get_value)
+	return get_value
+
 def gen_menu(position):
 	try:
 		menu = Page.objects.exclude(p_publier = 0).filter(p_menu_position = position).order_by('-p_menu_poid')
 	except:
 		menu = Page.objects.none()
 	return menu
+
+def gen_speeddial():
+	try:
+		speeddial = Speed_Dial.objects.order_by('-sd_poid')
+	except:
+		speeddial = Speed_Dial.objects.none()
+	return speeddial
+
+def get_data_value(name):
+	try:
+		data = Data.objects.get(d_titre_slugify = name)
+	except:
+		data = Data.objects.none()
+		data.d_variable = "Blop"
+	return data.d_variable
+
+
+def update_data_value(name, value):
+	try:
+		data = Data.objects.get(d_titre_slugify = name)
+		data.d_variable = value
+		data.save()
+	except:
+		data = Data.objects.none()
+		data.d_variable = "Blop"
+	return data.d_variable
 
 def gen_page_base():
 	page = Page.objects.none()
@@ -44,6 +79,7 @@ def gen_page_sys(p_titre_slugify):
 
 def index(request):
 	page = gen_page_sys('bienvenus')
+	page.speeddial = gen_speeddial()
 
 	template = loader.get_template('page.html')
 	context = {
@@ -103,7 +139,7 @@ def p_login(request):
 			user = authenticate(request, username=username, password=password)
 			if user is not None:
 				login(request, user)
-				messages.add_message(request, messages.INFO, 'Bonjour, vous étez maintenant connecté')
+				messages.add_message(request, messages.INFO, 'Bonjour, vous êtes maintenant connecté')
 				if next :
 					return HttpResponseRedirect(next)
 				else :

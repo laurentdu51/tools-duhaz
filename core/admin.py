@@ -18,13 +18,35 @@ def bt_p_menu_poid_moin(modeladmin, request, queryset):
 		obj.save()
 bt_p_menu_poid_moin.short_description = "Diminuer le poid de 5"
 
+def bt_sd_poid_plus(modeladmin, request, queryset):
+	for obj in queryset:
+		obj.sd_poid=obj.sd_poid+5
+		obj.save()
+bt_sd_poid_plus.short_description = "Augmenter le poid de 5"
+def bt_sd_poid_moin(modeladmin, request, queryset):
+	for obj in queryset:
+		obj.sd_poid=obj.sd_poid-5
+		obj.save()
+bt_sd_poid_moin.short_description = "Diminuer le poid de 5"
 
 class Page_Admin(admin.ModelAdmin):
 	form = Page_Admin_Form
 	list_display = ('p_titre', 'p_titre_slugify', 'p_adresse', 'p_contenu', 'p_right', 'p_type', 'p_menu_poid', 'p_publier','p_see_title_and_des_in_templates')
-	list_filter = ('p_type', 'p_publier', 'p_see_title_and_des_in_templates')
+	list_filter = ('p_type', 'p_menu_parent', 'p_publier', 'p_see_title_and_des_in_templates')
 	actions = [bt_p_menu_poid_plus, bt_p_menu_poid_moin, bt_p_publier, bt_p_not_publier]
 admin.site.register(Page, Page_Admin)
+
+class Speed_Dial_Admin(admin.ModelAdmin):
+	pass
+	list_display = ('sd_titre', 'sd_adresse', 'sd_icone', 'sd_color', 'sd_poid')
+	actions = [bt_sd_poid_plus, bt_sd_poid_moin]
+admin.site.register(Speed_Dial, Speed_Dial_Admin)
+
+class Data_Admin(admin.ModelAdmin):
+	pass
+	exclude = ('d_titre_slugify',)
+	list_display = ('d_titre', 'd_titre_slugify', 'd_type', 'd_variable',)
+admin.site.register(Data, Data_Admin)
 
 class Contact_Admin(admin.ModelAdmin):
 	pass

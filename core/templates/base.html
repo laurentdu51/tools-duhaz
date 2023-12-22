@@ -7,77 +7,89 @@
 <meta name="keywords" content="{%if page.p_mots_clefs%}{{page.p_mots_clefs}}{% endif %}">
 <meta name="description" content="{% if page.p_description %}{{page.p_description}}{% endif %}">
 {% block add_meta_description %}{% endblock %}
-<title>Tools.Duhaz.fr{% if page.p_meta_title %} | {{page.p_meta_title}}{% elif page.p_titre %} | {{page.p_titre}}{% endif %}</title>
+<title>{% if page.p_meta_title %}GestClin - {{page.p_meta_title}}{% elif page.p_titre %}GestClin - {{page.p_titre}}{% else %}Portail du Service Informatique{% endif %}</title>
 <link rel="shortcut icon" href="/static/favicon.ico">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
-<link href="//fonts.googleapis.com/css2?family=Kufam&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/jquery-ui.css">
+<link href="/static/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
 <script src="https://kit.fontawesome.com/7cf2a101ac.js"></script>
-{% if not request.user.is_authenticated %}
-<script data-ad-client="ca-pub-0171697375250839" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-{% endif %}
 <style type="text/css">
+	@font-face {
+		font-family: Omnes;
+		src: url('{% static 'fonts/Omnes.ttf'%}');
+	}
 	img {
 		display: block;
 		max-width: 100%;
 		height: auto;
 	}
 	body {
-		background-image: url('{% static 'background.jpeg'%}');
 		background-color:black;
-		background-position: center;
-		background-size: cover;
+		background-image: url('{% static 'Logo_ELSAN_HPGN_HOPITAL-PRIVE-NANCY-LORRAINE.png'%}'), url('{% static 'background_noel-2023.jpg'%}') ;
+		background-position: 96% 95%, center ;
+		background-size: 20%,cover;
 		background-repeat: no-repeat;
 		background-attachment: fixed;
+	}
+	.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+		font-family: Omnes;
+		font-weight: bold;
 	}
 </style>
 </head>
 <body class="d-flex flex-column h-100">
-<header style="color: #fff; font-family: Kufam', cursive;">
+<header style="color: #fff; font-family: Omnes;">
 	<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #093554;"> 
 		<div class="container-fluid">
-		<a class="navbar-brand" href="{% url 'core_index' %}"><i class="fas fa-tools"></i> Les Outils de Mr Duhaz </a>
 		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+		<a href="/" class="text-reset text-decoration-none"><i class="fas fa-file-medical-alt"></i>&nbsp;GestClin</a>&nbsp;|&nbsp;
 		{% if page.p_menu_haut %}
 		<ul class="navbar-nav mr-auto">
-		{% for item in page.p_menu_haut %}
-			<li class="nav-item"><a class="nav-link" href="{{item.p_adresse}}">{% if item.p_icone %}<i class="{{item.p_icone}}" ></i> {% endif %}{{item.p_titre}}</a></li>
+		{% regroup page.p_menu_haut by p_menu_parent as menu_with_parent %}
+		{% for p_menu_parent in menu_with_parent %}
+			{% if p_menu_parent.grouper != none %}
+			<div class="navbar-nav dropdown">
+			<a class="nav-link dropdown-toggle mr-5" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-bars" ></i> {{ p_menu_parent.grouper }}</a>
+				<div class="dropdown-menu" style="margin-top: 28px; margin-left: 5px;" aria-labelledby="navbarDropdownMenuLink">
+				{% for item in p_menu_parent.list %}
+					<a class="dropdown-item" {%if item.p_type == "lien_ext" %}target="_blank"{% endif %}  href="{{item.p_adresse}}">{% if item.p_icone %}<i class="{{item.p_icone}}" ></i> {% endif %}{{item.p_titre}}</a></li>
+				{% endfor %}
+				</div>
+			</div>
+			{% else %}
+				{% for item in p_menu_parent.list %}
+					<li class="nav-item"><a class="nav-link" {%if item.p_type == "lien_ext" %}target="_blank"{% endif %}  href="{{item.p_adresse}}">{% if item.p_icone %}<i class="{{item.p_icone}}" ></i> {% endif %}{{item.p_titre}}</a></li>
+				{% endfor %}
+			{% endif %}
 		{% endfor %}
 		</ul>
 		{% endif %}
 		<div class="navbar-nav dropdown">
 			<a class="nav-link dropdown-toggle mr-5" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-id-badge" ></i> Mon profil</a>
-			<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-				{% if request.user.is_authenticated %}
-					{% if request.user.is_staff %}
-						<a class="dropdown-item" href="{% url 'admin:index' %}" ><i class="fas fa-cog" ></i> Admin</a>
-					{% endif %}
-					<a class="dropdown-item" href="{% url 'core_logout' %}" ><i class="fas fa-sign-out-alt" ></i> Log out</a>
-				{% else %}
-					<a class="dropdown-item" href="{% url 'core_login' %}?next={{ request.path }}" ><i class="fas fa-sign-in-alt" ></i> Se connecter</a>
-					<a class="dropdown-item" href="{% url 'core_registration' %}?next={{ request.path }}" ><i class="fas fa-edit" ></i> Inscription</a>
+			<div class="dropdown-menu" style="margin-top: 28px; margin-left: 5px;" aria-labelledby="navbarDropdownMenuLink">
+				{% if not request.user.is_authenticated %}
+					<a class="dropdown-item" href="{% url 'core_login' %}" ><i class="fas fa-sign-in-alt"></i> Connexion</a>
+				{% elif request.user.is_authenticated %}
+					<a class="dropdown-item" href="{% url 'admin:index' %}" ><i class="fas fa-cog" ></i> Admin</a>
+					<a class="dropdown-item" href="{% url 'core_logout' %}" ><i class="fas fa-sign-out-alt"></i> Déconexion</a>
 				{% endif %}
 			</div>
 		</div>
-		
 		</div>
 		<div class="pos-f-t d-lg-none justify-content-end">
 		<div class="collapse" id="navbarToggleExternalContent">
-			<div class="p-4" style="background-color: #093554;">
+			<div class="p-3" style="background-color: #093554;">
 				{% if page.p_menu_haut %}
 				<ul class="navbar-nav">
 				{% for item in page.p_menu_haut %}
-					<li class="nav-item"><a class="nav-link" href="{{item.p_adresse}}">{% if item.p_icone %}<i class="{{item.p_icone}}" ></i> {% endif %}{{item.p_titre}}</a></li>
+					<li class="nav-item"><a class="nav-link" {%if item.p_type == "lien_ext" %}target="_blank"{% endif %} href="{{item.p_adresse}}">{% if item.p_icone %}<i class="{{item.p_icone}}" ></i> {% endif %}{{item.p_titre}}</a></li>
 				{% endfor %}
 				<hr>
-				{% if request.user.is_authenticated %}
-					{% if request.user.is_staff %}
+					{% if not request.user.is_authenticated %}
+						<li class="nav-item"><a class="nav-link" href="{% url 'core_login' %}" ><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+					{% elif request.user.is_authenticated %}
 						<li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}" ><i class="fas fa-cog" ></i> Admin</a></li>
+						<li class="nav-item"><a class="nav-link" href="{% url 'core_logout' %}" ><i class="fas fa-sign-out-alt"></i> Déconexion</a></li>
 					{% endif %}
-					<li class="nav-item"><a class="nav-link" href="{% url 'core_logout' %}?next={{ request.path }}" ><i class="fas fa-sign-out-alt" ></i> Log out</a></li>
-				{% else %}
-					<li class="nav-item"><a class="nav-link" href="{% url 'core_login' %}?next={{ request.path }}" ><i class="fas fa-sign-in-alt" ></i> Se connecter</a></li>
-					<li class="nav-item"><a class="nav-link" href="{% url 'core_registration' %}?next={{ request.path }}" ><i class="fas fa-edit" ></i> Inscription</a></li>
-				{% endif %}
 				</ul>
 				{% endif %}
 			</div>
@@ -96,7 +108,7 @@
 	<div class="row p-2">
 		{% block left_panel %}
 		{% endblock %}
-		<div class="col-lg-8 p-0">
+		<div class="col-lg-9 p-0">
 			{% if messages %}
 				<div class="card-body messages p-0 mr-3 ml-3">
 				{% for message in messages %}
@@ -113,31 +125,18 @@
 						<h2>{% block title %}{% if page.p_icone != "" %}<i class="{{page.p_icone}}"></i> {% endif %}{{page.p_titre|safe}}{% endblock %}</h2>
 				</div>
 				{% endif %}
-				{% block main %}{% endblock %}
+				{% if page.p_include %}
+					{% include page.p_include %}
+				{% else %}
+					{% block main %}{% endblock %}
+				{% endif %}
 			</div>
 		</div>
 		{% if not request.user.is_authenticated or page.p_right %}
-		<div class="col-lg-4">
+		<div class="col-lg-3">
 			<div class="card" style="background-color: rgba(250,250,250,0.88);" >
 				{% block right_panel %}
 				{% endblock %}
-				{% if not request.user.is_authenticated %}
-					<div class="card-body">
-						<h5 class="card-title"> Une Pub </h5>
-						<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-						<!-- Pub-1 -->
-						<ins class="adsbygoogle"
-							style="display:block"
-							data-ad-client="ca-pub-0171697375250839"
-							data-ad-slot="9918621322"
-							data-ad-format="auto"
-							data-full-width-responsive="true">
-						</ins>
-						<script>
-							(adsbygoogle = window.adsbygoogle || []).push({});
-						</script>
-					</div>
-				{% endif %}
 			</div>
 		</div>
 		{% endif %}
@@ -146,9 +145,7 @@
 </main>
 <footer class="footer mt-auto py-3 text-white" style="background-color: rgba(45, 57, 72, 0.91);">
 	<div class="container">
-		Tools.duhaz.fr - juin.2021
 		{% if page.p_menu_pied %}
-		 - 
 		{% for item in page.p_menu_pied %}
 			<a class="link-light" href="{{item.p_adresse}}">{{item.p_titre}}</a>{% if not forloop.last %}, {% endif %}
 		{% endfor %}
@@ -156,11 +153,9 @@
 	</div>
 </footer>
 {% block modals %}{% endblock %}
-<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-<script>
-</script>
+<script src="/static/js/jquery-3.6.0.js"></script>
+<script src="/static/js/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="/static/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
 {% block script %}
 {% endblock %}
 </body>
