@@ -2,8 +2,7 @@ from django.db import models
 from django import forms
 
 from django.template.defaultfilters import slugify
-
-from trumbowyg.widgets import TrumbowygWidget
+from django_editorjs import EditorJsField
 
 menu_pos = (
 	(u'no', u'No'),
@@ -61,8 +60,8 @@ class Page (models.Model) : #Architecture pour les pages static est dynamique
 	p_menu_poid = models.PositiveSmallIntegerField("Poid si utilisé dans les menus", default=50)
 	p_mots_clefs = models.CharField("Mots clefs", max_length = 512, blank = True)
 	p_description = models.TextField("Description", blank = True)
-	p_contenu = models.TextField("Contenu", blank = True)
-	p_right = models.TextField("Contenu à droite", blank = True)
+	p_contenu = EditorJsField("Contenu", blank = True)
+	p_right = EditorJsField("Contenu à droite", blank = True)
 	p_publier = models.BooleanField("Publié", default = False)
 	p_see_title_and_des_in_templates = models.BooleanField("Description et titre visible dans les templates", default = True)
 
@@ -129,8 +128,4 @@ class Page_Admin_Form(forms.ModelForm):
 	class Meta:
 		model = Page
 		exclude = ['p_titre_slugify']
-		widgets = {
-			'p_contenu': TrumbowygWidget(),
-			'p_right': TrumbowygWidget(),
-			}
 

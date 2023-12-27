@@ -1,5 +1,5 @@
 from django import forms
-from django.forms.fields import CallableChoiceIterator
+#from django.forms.fields import CallableChoiceIterator
 
 class T_SSL_decode_CRT(forms.Form):
 	decode = forms.CharField(widget=forms.Textarea, label='Le CRT')

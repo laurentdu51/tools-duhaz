@@ -8,7 +8,7 @@ from django.views.generic.base import RedirectView
 from core import views as core
 
 urlpatterns = [
-	path('trumbowyg/', include('trumbowyg.urls')),
+
 	path('admin/', admin.site.urls),
 	path('account/login', core.p_login, name='core_login'),
 	path('account/logout', core.p_logout, name='core_logout'),
