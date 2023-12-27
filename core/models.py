@@ -2,7 +2,7 @@ from django.db import models
 from django import forms
 
 from django.template.defaultfilters import slugify
-from django_editorjs import EditorJsField
+from trumbowyg.widgets import TrumbowygWidget
 
 menu_pos = (
 	(u'no', u'No'),
@@ -128,4 +128,8 @@ class Page_Admin_Form(forms.ModelForm):
 	class Meta:
 		model = Page
 		exclude = ['p_titre_slugify']
+		widgets = {
+			'p_contenu': TrumbowygWidget(),
+			'p_right': TrumbowygWidget(),
+			}
 

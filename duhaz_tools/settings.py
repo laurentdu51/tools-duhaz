@@ -37,6 +37,7 @@ INSTALLED_APPS = [
 	'django.contrib.messages',
 	'django.contrib.staticfiles',
 	'import_export',
+	'trumbowyg',
 	'crispy_forms',
 	'core',
 	't_youtube',
