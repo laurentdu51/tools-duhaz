@@ -40,12 +40,13 @@
 		{% if page.p_menu_haut %}
 		<ul class="navbar-nav mr-auto">
 		{% regroup page.p_menu_haut by p_menu_parent as menu_with_parent %}
-		{% for p_menu_parent in menu_with_parent %}
+
+		{% for p_menu_parent in menu_with_parent%}
 			{% if p_menu_parent.grouper != none %}
 			<div class="navbar-nav dropdown">
 			<a class="nav-link dropdown-toggle mr-5" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-bars" ></i> {{ p_menu_parent.grouper }}</a>
 				<div class="dropdown-menu" style="margin-top: 28px; margin-left: 5px;" aria-labelledby="navbarDropdownMenuLink">
-				{% for item in p_menu_parent.list %}
+				{% for item in p_menu_parent.list|dictsortreversed:"p_menu_poid" %}
 					<a class="dropdown-item" {%if item.p_type == "lien_ext" %}target="_blank"{% endif %}  href="{{item.p_adresse}}">{% if item.p_icone %}<i class="{{item.p_icone}}" ></i> {% endif %}{{item.p_titre}}</a></li>
 				{% endfor %}
 				</div>
@@ -138,7 +139,7 @@
 	</div>
 </div>
 </main>
-<footer class="footer mt-auto py-3 text-white" style="background-color: rgba(45, 57, 72, 0.91);">
+<footer class="footer mt-auto py-1 text-white" style="background-color: rgba(45, 57, 72, 0.91);">
 	<div class="container">
 		{% if page.p_menu_pied %}
 		{% for item in page.p_menu_pied %}

@@ -22,7 +22,7 @@ def get_get_value(request):
 
 def gen_menu(position):
 	try:
-		menu = Page.objects.exclude(p_publier = 0).filter(p_menu_position = position).order_by('-p_menu_poid')
+		menu = Page.objects.all().exclude(p_publier = 0).filter(p_menu_position = position).order_by('p_menu_parent')
 	except:
 		menu = Page.objects.none()
 	return menu
