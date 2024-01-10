@@ -39,7 +39,38 @@ def get_data_value(name):
 		data = Data.objects.get(d_titre_slugify = name)
 	except:
 		data = Data.objects.none()
-		data.d_variable = "Blop"
+		if name == "site-name":
+			data.d_titre = name
+			data.d_type = "txt"
+			data.d_variable = "Duhaz Core"
+			data.save()
+		elif name == "site-logo":
+			data.d_titre = name
+			data.d_type = "txt"
+			data.d_variable = "far fa-clone"
+			data.save()
+		elif name == "background-color":
+			data.d_titre = name
+			data.d_type = "txt"
+			data.d_variable = "#999"
+			data.save()
+		elif name == "background":
+			data.d_titre = name
+			data.d_type = "txt"
+			data.d_variable = "background.jpeg"
+			data.save()
+		elif name == "background-logo":
+			data.d_titre = name
+			data.d_type = "txt"
+			data.d_variable = "logo-txt-Mrduhaz.png"
+			data.save()
+		elif name == "login-menu":
+			data.d_titre = name
+			data.d_type = "txt"
+			data.d_variable = "True"
+			data.save()
+		else :
+			data.d_variable = "Blop"
 	return data.d_variable
 
 
@@ -58,6 +89,14 @@ def gen_page_base():
 	page.p_menu_haut = gen_menu('haut')
 	page.p_menu_pied = gen_menu('pied')
 	page.p_see_title_and_des_in_templates = True
+
+	page.c_sitename = get_data_value('site-name')
+	page.c_sitelogo = get_data_value('site-logo')
+	page.c_bgcolor = get_data_value('background-color')
+	page.c_bgimage = get_data_value('background')
+	page.c_bgimagelogo = get_data_value('background-logo')
+	page.c_menulogin = get_data_value('login-menu')
+
 	return page
 
 def gen_page_sys(p_titre_slugify):
@@ -73,6 +112,13 @@ def gen_page_sys(p_titre_slugify):
 	page.p_menu_haut = gen_menu('haut')
 	page.p_menu_pied = gen_menu('pied')
 	page.p_meta_title = page.p_titre
+
+	page.c_sitename = get_data_value('site-name')
+	page.c_sitelogo = get_data_value('site-logo')
+	page.c_bgcolor = get_data_value('background-color')
+	page.c_bgimage = get_data_value('background')
+	page.c_bgimagelogo = get_data_value('background-logo')
+	page.c_menulogin = get_data_value('login-menu')
 	
 	return page
 
@@ -96,6 +142,12 @@ def page(request, p_url):
 		page.p_menu_haut = gen_menu('haut')
 		page.p_menu_pied = gen_menu('pied')
 		page.p_meta_title = page.p_titre
+		page.c_sitename = get_data_value('site-name')
+		page.c_sitelogo = get_data_value('site-logo')
+		page.c_bgcolor = get_data_value('background-color')
+		page.c_bgimage = get_data_value('background')
+		page.c_bgimagelogo = get_data_value('background-logo')
+		page.c_menulogin = get_data_value('login-menu')
 	except:
 		page = gen_page_base()
 		page.p_contenu = "<h1>Erreur la page demandé n'existe pas </h1>"

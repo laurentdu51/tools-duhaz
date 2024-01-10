@@ -22,21 +22,22 @@
 			height: auto;
 		}
 		body {
-			background-image: url('{% static 'background.jpeg'%}');
 			background-color:black;
-			background-position: center;
-			background-size: cover;
+			background-image: url('{% static page.c_bgimagelogo %}'), url('{% static page.c_bgimage %}') ;
+			background-position: 96% 95%, center ;
+			background-size: 20%,cover;
 			background-repeat: no-repeat;
 			background-attachment: fixed;
+			font-size: 15px;
 		}
 	</style>
 </head>
 <body class="d-flex flex-column h-100">
 <header style="color: #fff; font-family: Omnes;">
-	<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #093554;"> 
+	<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: {{page.c_bgcolor}};"> 
 		<div class="container-fluid">
 		<div class="collapse navbar-collapse" id="navbarSupportedContent">
-		<a class="navbar-brand" href="{% url 'core_index' %}"><i class="fas fa-tools"></i> Les Outils de Mr Duhaz </a>
+		<a class="navbar-brand" href="{% url 'core_index' %}"><i class="{{page.c_sitelogo}}"></i> {{page.c_sitename}} </a>
 		{% if page.p_menu_haut %}
 		<ul class="navbar-nav mr-auto">
 		{% regroup page.p_menu_haut by p_menu_parent as menu_with_parent %}
@@ -59,38 +60,42 @@
 		{% endfor %}
 		</ul>
 		{% endif %}
-		{% comment %} <div class="navbar-nav dropdown">
-			<a class="nav-link dropdown-toggle mr-5" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-id-badge" ></i> Mon profil</a>
-			<div class="dropdown-menu" style="margin-top: 28px; margin-left: 5px;" aria-labelledby="navbarDropdownMenuLink">
-				{% if not request.user.is_authenticated %}
-					<a class="dropdown-item" href="{% url 'core_login' %}" ><i class="fas fa-sign-in-alt"></i> Connexion</a>
-				{% elif request.user.is_authenticated %}
-					<a class="dropdown-item" href="{% url 'admin:index' %}" ><i class="fas fa-cog" ></i> Admin</a>
-					<a class="dropdown-item" href="{% url 'core_logout' %}" ><i class="fas fa-sign-out-alt"></i> Déconexion</a>
-				{% endif %}
+		{% if page.c_menulogin == 'True' %}
+			<div class="navbar-nav dropdown">
+				<a class="nav-link dropdown-toggle mr-5" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-id-badge" ></i> Mon profil</a>
+				<div class="dropdown-menu" style="margin-top: 28px; margin-left: 5px;" aria-labelledby="navbarDropdownMenuLink">
+					{% if not request.user.is_authenticated %}
+						<a class="dropdown-item" href="{% url 'core_login' %}" ><i class="fas fa-sign-in-alt"></i> Connexion</a>
+					{% elif request.user.is_authenticated %}
+						<a class="dropdown-item" href="{% url 'admin:index' %}" ><i class="fas fa-cog" ></i> Admin</a>
+						<a class="dropdown-item" href="{% url 'core_logout' %}" ><i class="fas fa-sign-out-alt"></i> Déconexion</a>
+					{% endif %}
+				</div>
 			</div>
-		</div> {% endcomment %}
+		{% endif %}
 		</div>
 		<div class="pos-f-t d-lg-none justify-content-end">
 		<div class="collapse" id="navbarToggleExternalContent">
-			<div class="p-3" style="background-color: #093554;">
+			<div class="p-3" style="background-color: {{page.c_bgcolor}};">
 				{% if page.p_menu_haut %}
-				<ul class="navbar-nav">
-				{% for item in page.p_menu_haut %}
-					<li class="nav-item"><a class="nav-link" {%if item.p_type == "lien_ext" %}target="_blank"{% endif %} href="{{item.p_adresse}}">{% if item.p_icone %}<i class="{{item.p_icone}}" ></i> {% endif %}{{item.p_titre}}</a></li>
-				{% endfor %}
-				<hr>
-					{% if not request.user.is_authenticated %}
-						<li class="nav-item"><a class="nav-link" href="{% url 'core_login' %}" ><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
-					{% elif request.user.is_authenticated %}
-						<li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}" ><i class="fas fa-cog" ></i> Admin</a></li>
-						<li class="nav-item"><a class="nav-link" href="{% url 'core_logout' %}" ><i class="fas fa-sign-out-alt"></i> Déconexion</a></li>
+					<ul class="navbar-nav">
+					{% for item in page.p_menu_haut %}
+						<li class="nav-item"><a class="nav-link" {%if item.p_type == "lien_ext" %}target="_blank"{% endif %} href="{{item.p_adresse}}">{% if item.p_icone %}<i class="{{item.p_icone}}" ></i> {% endif %}{{item.p_titre}}</a></li>
+					{% endfor %}
+					{% if page.c_menulogin == 'True' %}
+						<hr>
+						{% if not request.user.is_authenticated %}
+							<li class="nav-item"><a class="nav-link" href="{% url 'core_login' %}" ><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+						{% elif request.user.is_authenticated %}
+							<li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}" ><i class="fas fa-cog" ></i> Admin</a></li>
+							<li class="nav-item"><a class="nav-link" href="{% url 'core_logout' %}" ><i class="fas fa-sign-out-alt"></i> Déconexion</a></li>
+						{% endif %}
 					{% endif %}
-				</ul>
+					</ul>
 				{% endif %}
 			</div>
 		</div>
-		<nav class="navbar navbar-dark" style="background-color: #093554;">
+		<nav class="navbar navbar-dark" style="background-color: {{page.c_bgcolor}};">
 			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation">
 			<span class="navbar-toggler-icon"></span>
 			 </button>
@@ -139,7 +144,7 @@
 	</div>
 </div>
 </main>
-<footer class="footer mt-auto py-1 text-white" style="background-color: rgba(45, 57, 72, 0.91);">
+<footer class="footer mt-auto py-1 text-white" style="background-color: {{page.c_bgcolor}};">
 	<div class="container">
 		{% if page.p_menu_pied %}
 		{% for item in page.p_menu_pied %}
