@@ -38,7 +38,7 @@ def get_data_value(name):
 	try:
 		data = Data.objects.get(d_titre_slugify = name)
 	except:
-		data = Data.objects.none()
+		data = Data()
 		if name == "site-name":
 			data.d_titre = name
 			data.d_type = "txt"
