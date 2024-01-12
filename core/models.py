@@ -2,6 +2,7 @@ from django.db import models
 from django import forms
 
 from django.template.defaultfilters import slugify
+
 from trumbowyg.widgets import TrumbowygWidget
 
 menu_pos = (
