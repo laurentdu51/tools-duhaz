@@ -74,3 +74,6 @@ t_youtube/__pycache__/urls.cpython-310.pyc
 t_youtube/__pycache__/urls.cpython-312.pyc
 t_youtube/__pycache__/views.cpython-310.pyc
 t_youtube/__pycache__/views.cpython-312.pyc
+t_ndd/migrations/__pycache__/__init__.cpython-312.pyc
+t_ssl/migrations/__pycache__/__init__.cpython-312.pyc
+t_youtube/migrations/__pycache__/__init__.cpython-312.pyc
