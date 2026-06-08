@@ -1,6 +1,7 @@
 from django.urls import reverse
 from django.core.exceptions import ObjectDoesNotExist, MultipleObjectsReturned
 from django.http import HttpResponseRedirect, HttpResponse
+from django.conf import settings
 
 from django.utils.text import capfirst
 
@@ -14,6 +15,11 @@ from core.views import gen_page_base, gen_page_sys
 
 import datetime, time
 import urllib
+import os
+
+BASE = str(settings.BASE_DIR)
+MEDIA_DIR = os.path.join(BASE, "static", "media")
+STATIC_DIR = os.path.join(BASE, "static")
 
 def get_id_youyou(url_video):
 	
@@ -56,9 +62,9 @@ def get_video_img(v_id):
 	import requests
 	import shutil
 	
-	my_file = "/mnt/projet/static/media/"+ str(v_id)
+	my_file = os.path.join(MEDIA_DIR, str(v_id))
 	my_file_png = my_file + ".png"
-	my_file_jpeg =my_file + ".jpg"
+	my_file_jpeg = my_file + ".jpg"
 	
 	check_if = os.path.isfile(my_file_png)
 	if check_if is True:
@@ -83,7 +89,7 @@ def get_video_img(v_id):
 		
 	#my_file_png = my_file_png.replace('./','/')
 	print(my_file_png)
-	my_file_png = my_file_png.replace('/mnt/projet','')
+	my_file_png = '/' + os.path.relpath(my_file_png, str(settings.BASE_DIR))
 	print(my_file_png)
 
 	return my_file_png
@@ -94,7 +100,7 @@ def resize_img(v_id):
 
 	#variable
 	basewidth  = 640
-	my_file = "/mnt/projet/static/media/"+ str(v_id)
+	my_file = os.path.join(MEDIA_DIR, str(v_id))
 	my_file_jpeg = my_file + ".jpg"
 	my_file_resize = my_file + "_resize.jpg"
 
@@ -118,14 +124,13 @@ def edit_video_image(v_id, img_txt, logo_img, img_txt_black, img_txt_size):
 		print("ImageFont and ImageDraw Loaded")
 		from PIL import ImageFont, ImageDraw
 
-	import os.path
+	from django.conf import settings as django_settings
 
-	my_file = "/mnt/projet/static/media/"+ str(v_id)
+	my_file = os.path.join(MEDIA_DIR, str(v_id))
 	url_my_file_png = my_file + ".png"
 
 	url_my_file_out = my_file + "+logo.png"
 
-	#check if is on local
 	check_if = os.path.isfile(url_my_file_png) 
 	if check_if is False:
 		local = get_video_img(v_id)
@@ -134,7 +139,7 @@ def edit_video_image(v_id, img_txt, logo_img, img_txt_black, img_txt_size):
 	my_file_box = my_file_png.getbbox()
 
 	if logo_img != "no":
-		url_my_logo = "/mnt/projet/static/media/" + logo_img
+		url_my_logo = os.path.join(MEDIA_DIR, logo_img)
 		my_logo = Image.open(url_my_logo)
 	
 		wsize = int(min(my_file_png.size[0], my_file_png.size[1]) * 0.75)
@@ -143,34 +148,28 @@ def edit_video_image(v_id, img_txt, logo_img, img_txt_black, img_txt_size):
 		
 		my_logo_resize = my_logo.resize((wsize, hsize))		
 		
-		#my_logo_box = my_logo_resize.getbbox()
-		# right bottom corner
-		# box = (my_file_box[2] - my_logo_box[2], my_file_box[3] - my_logo_box[3])
-	
-		# left top corner
-		box = ( 0, 0)
+		box = (0, 0)
 		my_file_png.paste(my_logo_resize, box, my_logo_resize)
 	
 	if img_txt != "":
 				
 		if img_txt_black == "1":
 			print("Adding Fond to text")
-			url_img_txt_black = "/mnt/projet/static/media/Font_Text_Img.png"
+			url_img_txt_black = os.path.join(MEDIA_DIR, "Font_Text_Img.png")
 			my_img_txt_black = Image.open(url_img_txt_black)
 			my_img_txt_black.resize((my_file_png.size[0], my_file_png.size[1]))
-			box = ( 0, 0)
+			box = (0, 0)
 			my_file_png.paste(my_img_txt_black, box, my_img_txt_black)
 			
-		font = ImageFont.truetype('/mnt/projet/static/fonts/IndieFlower.ttf', int(img_txt_size))
+		font = ImageFont.truetype(os.path.join(str(django_settings.BASE_DIR), "static", "fonts", "IndieFlower.ttf"), int(img_txt_size))
 		my_file_draw = ImageDraw.Draw(my_file_png)
 		box = (20, my_file_box[3] - (int(img_txt_size)+90))
-		#print(box)
 		
-		my_file_draw.text(box,img_txt,(255,255,255),font=font)
+		my_file_draw.text(box, img_txt, (255, 255, 255), font=font)
 		
 		
 	my_file_png.save(url_my_file_out, format="PNG")
-	url_my_file_out = url_my_file_out.replace('/mnt/projet/duhaz_tools','')
+	url_my_file_out = '/' + os.path.relpath(url_my_file_out, str(django_settings.BASE_DIR))
 
 	return url_my_file_out
 

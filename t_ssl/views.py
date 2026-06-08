@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.template import loader
 from django.urls import reverse
 from django.http import HttpResponse, HttpResponseRedirect
+from django.conf import settings
 from django.contrib import messages
 
 
@@ -14,6 +15,8 @@ from core.views import gen_page_base, gen_page_sys
 
 import subprocess
 import os
+
+SSL_TMP_DIR = os.path.join(str(settings.BASE_DIR), "static", "ssl")
 
 def clean_output(output):
 	output = output.replace('\\t', '&emsp;').replace('\\n', '<br>').replace('b"','').replace('b\'','').replace('\'','').replace('"','')
@@ -34,7 +37,8 @@ def t_ssl_decode_csr(request):
 		if page.form.is_valid():
 			decode = page.form.cleaned_data['decode']
 			
-			csr_url = "/mnt/projet/static/ssl/tmp.txt"
+			os.makedirs(SSL_TMP_DIR, exist_ok=True)
+			csr_url = os.path.join(SSL_TMP_DIR, "tmp.txt")
 			
 			fichier = open(csr_url, "w") #recriture decode
 			csr = fichier.write(decode)
@@ -68,9 +72,10 @@ def t_ssl_decode_crt(request):
 		if page.form.is_valid():
 			decode = page.form.cleaned_data['decode']
 			
-			csr_url = "/mnt/projet/static/ssl/tmp.txt"
+			os.makedirs(SSL_TMP_DIR, exist_ok=True)
+			csr_url = os.path.join(SSL_TMP_DIR, "tmp.txt")
 			
-			fichier = open(csr_url, "w") #recriture decode
+			fichier = open(csr_url, "w")
 			csr = fichier.write(decode)
 			fichier.close()
 

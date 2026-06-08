@@ -1,0 +1,11 @@
+Django==3.2.23
+gunicorn
+django-crispy-forms==1.12.0
+django-trumbowyg
+django-import-export
+mysqlclient
+Pillow
+beautifulsoup4
+requests
+urllib3
+whitenoise
