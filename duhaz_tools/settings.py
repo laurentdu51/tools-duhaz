@@ -84,15 +84,21 @@ WSGI_APPLICATION = 'duhaz_tools.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
+DB_ENGINE = os.getenv('DB_ENGINE', 'django.db.backends.mysql')
+if 'mysql' in DB_ENGINE:
+	DB_OPTIONS = {'charset': 'utf8mb4'}
+else:
+	DB_OPTIONS = {}
+
 DATABASES = {
 	'default': {
-		'ENGINE': os.getenv('DB_ENGINE', 'django.db.backends.mysql'),
+		'ENGINE': DB_ENGINE,
 		'NAME': os.getenv('DB_NAME', 'tools_duhaz'),
 		'USER': os.getenv('DB_USER', 'root'),
 		'PASSWORD': os.getenv('DB_PASSWORD', ''),
-		'HOST': os.getenv('DB_HOST', '192.168.1.245'),
+		'HOST': os.getenv('DB_HOST', '192.168.1.247'),
 		'PORT': os.getenv('DB_PORT', '3306'),
-		'OPTIONS': {'charset': 'utf8mb4'},
+		'OPTIONS': DB_OPTIONS,
 	}
 }
 

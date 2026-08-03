@@ -3,7 +3,7 @@ FROM python:3.10-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     pkg-config \
-    default-libmysqlclient-dev \
+    libpq-dev \
     openssl \
     && rm -rf /var/lib/apt/lists/*
 
