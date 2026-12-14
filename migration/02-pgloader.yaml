@@ -1,0 +1,63 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tools-mig-pgloader
+  namespace: tools-duhaz
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pgloader
+          image: fridus/pgloader:v3.6.10
+          env:
+            - name: MYSQL_HOST
+              value: "192.168.1.247"
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DB
+              value: tools_duhaz
+            - name: MYSQL_USER
+              value: root
+            - name: MYSQL_PWD
+              valueFrom:
+                secretKeyRef:
+                  name: tools-migration-secret
+                  key: MYSQL_PASSWORD
+            - name: PG_HOST
+              value: postgres.supabase.svc.cluster.local
+            - name: PG_PORT
+              value: "5432"
+            - name: PG_DB
+              value: tools_duhaz
+            - name: PG_USER
+              value: tools_duhaz
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: tools-migration-secret
+                  key: PG_PASSWORD
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              cat > /tmp/tools.load <<EOF
+              LOAD DATABASE
+                FROM mysql://$MYSQL_USER@$MYSQL_HOST:$MYSQL_PORT/$MYSQL_DB?sslmode=disable
+                INTO postgresql://$PG_USER@$PG_HOST:$PG_PORT/$PG_DB
+
+              WITH include drop, create tables, create indexes, reset sequences,
+                   workers = 8, concurrency = 1,
+                   multiple readers per thread, rows per range = 50000
+
+              SET maintenance_work_mem to '128MB', work_mem to '12MB'
+
+              EXCLUDING TABLE NAMES MATCHING ~/django_session/
+              ;
+              EOF
+              echo "== Fichier de chargement =="
+              cat /tmp/tools.load
+              exec pgloader /tmp/tools.load

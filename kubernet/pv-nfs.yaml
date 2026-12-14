@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: tools-duhaz-media-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: nfs
+  nfs:
+    server: 192.168.1.24
+    path: /kubernet/tools-duhaz-tools-duhaz-media-pvc-3b00daa2-f649-48e5-a6b0-c50a08be6761
+  claimRef:
+    name: tools-duhaz-media
+    namespace: tools-duhaz
